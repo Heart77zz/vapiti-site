@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAPITI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="screen-card">
+      <section id="start-screen" class="screen active">
+        <div class="eyebrow">by Heart#7027</div>
+        <h1>VAPITI</h1>
+        <p class="lead">
+          测测自己的瓦批ti，你是哪位职业选手！
+        </p>
+        <button id="start-button" class="primary-button" type="button">开始测试</button>
+      </section>
+
+      <section id="quiz-screen" class="screen">
+        <div class="quiz-header">
+          <div>
+            <div id="stage-label" class="eyebrow">第一阶段</div>
+            <div id="progress-label" class="progress-label">第 1 / 20 题</div>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="question-wrap">
+          <div id="category-lock" class="category-lock"></div>
+          <h2 id="question-text"></h2>
+          <div id="options-container" class="options-grid"></div>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen">
+        <div class="eyebrow">VAPITI 结果</div>
+        <div id="result-intro" class="result-intro">你的类型是</div>
+        <div class="result-hero">
+          <img id="result-image" class="result-image" src="" alt="">
+        </div>
+        <div id="result-title" class="result-title"></div>
+        <h2 id="result-player"></h2>
+        <div id="result-category" class="result-category"></div>
+        <p id="result-description" class="lead result-copy"></p>
+        <div id="result-keywords" class="keyword-row"></div>
+        <div class="result-actions">
+          <button id="restart-button" class="secondary-button" type="button">重新测试</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/stage1Questions.js"></script>
+  <script src="data/stage2Questions.js"></script>
+  <script src="data/archetypes.js"></script>
+  <script src="data/players.js"></script>
+  <script src="data/specialRules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
