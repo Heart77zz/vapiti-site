@@ -37,6 +37,7 @@
   const resultCategory = document.getElementById("result-category");
   const resultDescription = document.getElementById("result-description");
   const resultKeywords = document.getElementById("result-keywords");
+  const resultHero = resultImage ? resultImage.parentElement : null;
 
   startButton.addEventListener("click", startQuiz);
   restartButton.addEventListener("click", resetQuiz);
@@ -320,8 +321,24 @@
 
   function renderResult(result) {
     resultPlayer.textContent = result.player.name;
-    resultImage.src = result.player.image || "";
-    resultImage.alt = result.player.name;
+    if (resultImage) {
+      resultImage.onerror = function () {
+        resultImage.onerror = null;
+        resultImage.removeAttribute("src");
+        resultImage.alt = result.player.name || "";
+
+        if (resultHero) {
+          resultHero.style.display = "none";
+        }
+      };
+
+      if (resultHero) {
+        resultHero.style.display = "";
+      }
+
+      resultImage.src = result.player.image || "";
+      resultImage.alt = result.player.name;
+    }
     resultTitle.textContent = result.player.titleCn || (result.player.name + " 型选手");
     resultCategory.textContent = result.category.name;
     resultDescription.textContent = result.player.descriptionCn || "";

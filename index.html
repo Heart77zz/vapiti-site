@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -7,7 +7,400 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --bg: #061015;
+  --panel: rgba(8, 18, 24, 0.9);
+  --panel-border: rgba(157, 233, 214, 0.16);
+  --text: #eff7f4;
+  --muted: #95b0a8;
+  --accent: #84f2c8;
+  --accent-2: #ffcb75;
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+  --radius-xl: 30px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(132, 242, 200, 0.15), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(255, 203, 117, 0.14), transparent 30%),
+    linear-gradient(135deg, #061015 0%, #0d171d 45%, #101b19 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(14px);
+}
+
+body::before {
+  top: 6%;
+  right: -90px;
+  width: 280px;
+  height: 280px;
+  border-radius: 53% 47% 39% 61% / 55% 33% 67% 45%;
+  background: rgba(132, 242, 200, 0.08);
+}
+
+body::after {
+  bottom: 4%;
+  left: -80px;
+  width: 300px;
+  height: 300px;
+  border-radius: 59% 41% 48% 52% / 41% 58% 42% 59%;
+  background: rgba(255, 203, 117, 0.08);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.screen-card {
+  width: min(920px, 100%);
+  min-height: 720px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+}
+
+.screen {
+  display: none;
+  min-height: 720px;
+  padding: 40px;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp 280ms ease;
+}
+
+.eyebrow,
+.progress-label,
+.category-lock {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.76rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+}
+
+.progress-label,
+.category-lock {
+  color: var(--muted);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "Archivo", sans-serif;
+  line-height: 1.03;
+}
+
+#start-screen {
+  justify-content: center;
+  gap: 22px;
+}
+
+#start-screen h1,
+#quiz-screen h2,
+#result-screen h2 {
+  font-size: clamp(2.5rem, 6vw, 4.6rem);
+  max-width: 760px;
+}
+
+.lead {
+  margin: 0;
+  max-width: 680px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.04rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 760px;
+}
+
+.hero-item,
+.category-lock,
+.result-category {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-lg);
+}
+
+.hero-item {
+  padding: 18px;
+}
+
+.hero-item span {
+  display: block;
+  font-family: "Archivo", sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.hero-item small {
+  color: var(--muted);
+}
+
+.primary-button,
+.secondary-button,
+.option-button {
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.primary-button,
+.secondary-button {
+  width: fit-content;
+  padding: 16px 22px;
+  font-weight: 700;
+}
+
+.primary-button {
+  color: #07120f;
+  background: linear-gradient(135deg, var(--accent) 0%, #a2ffd8 100%);
+  box-shadow: 0 16px 36px rgba(132, 242, 200, 0.18);
+}
+
+.secondary-button {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.option-button:hover {
+  transform: translateY(-1px);
+}
+
+#quiz-screen {
+  gap: 30px;
+}
+
+.quiz-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  transition: width 220ms ease;
+}
+
+.question-wrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.category-lock {
+  display: none;
+  width: fit-content;
+  padding: 10px 14px;
+}
+
+.category-lock.active {
+  display: inline-flex;
+}
+
+#quiz-screen h2 {
+  font-size: clamp(2rem, 4.8vw, 3.3rem);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.option-button {
+  min-height: 132px;
+  padding: 18px;
+  color: var(--text);
+  text-align: left;
+  background:
+    linear-gradient(135deg, rgba(132, 242, 200, 0.08), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.option-button:hover {
+  border-color: rgba(132, 242, 200, 0.48);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.24);
+}
+
+.option-tag {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent-2);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+
+.option-copy {
+  display: block;
+  line-height: 1.55;
+}
+
+#result-screen {
+  justify-content: center;
+  gap: 18px;
+  align-items: center;
+  text-align: center;
+}
+
+.result-intro {
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.result-hero {
+  width: 172px;
+  height: 172px;
+  padding: 8px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(135deg, rgba(132, 242, 200, 0.14), rgba(255, 203, 117, 0.12)),
+    rgba(255, 255, 255, 0.03);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.24);
+}
+
+.result-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.result-title {
+  color: var(--accent-2);
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.result-category {
+  width: fit-content;
+  padding: 10px 14px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.result-copy {
+  max-width: 720px;
+  text-align: center;
+}
+
+.keyword-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.keyword-pill {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-2) 0%, #ffe09e 100%);
+  color: #111713;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.result-actions {
+  margin-top: 8px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .screen-card,
+  .screen {
+    min-height: auto;
+  }
+
+  .screen {
+    padding: 24px;
+  }
+
+  .hero-grid,
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .option-button {
+    min-height: 112px;
+  }
+}
+
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -15,9 +408,7 @@
       <section id="start-screen" class="screen active">
         <div class="eyebrow">by Heart#7027</div>
         <h1>VAPITI</h1>
-        <p class="lead">
-          测测自己的瓦批ti，你是哪位职业选手！
-        </p>
+        <p class="lead">测测自己的瓦批ti，你是哪位职业选手！</p>
         <button id="start-button" class="primary-button" type="button">开始测试</button>
       </section>
 
@@ -56,11 +447,1152 @@
     </main>
   </div>
 
-  <script src="data/stage1Questions.js"></script>
-  <script src="data/stage2Questions.js"></script>
-  <script src="data/archetypes.js"></script>
-  <script src="data/players.js"></script>
-  <script src="data/specialRules.js"></script>
-  <script src="app.js"></script>
+  <script>
+window.VAPITI_STAGE1_QUESTIONS = [
+  {
+    text: "进攻手枪局，队友准备直接提速冲点。你更倾向：",
+    options: [
+      { text: "我来顶第一身位，进的越快timing越多，爆爆爆！！！", score: { aggression: 2, risk: 2, chaos: 1 } },
+      { text: "等队友落位好并准备好道具，打补枪/给道具。", score: { aggression: 1, efficiency: 2, stability: 1 } },
+      { text: "先把默认控图做完，确认资源和站位再进。", score: { teamplay: 2, stability: 2, efficiency: 1 } },
+      { text: "如果防守站位不对劲，我会直接改路线。", score: { efficiency: 2, teamplay: 1, chaos: 1 } }
+    ]
+  },
+  {
+    text: "你单人守 B，开局就听到对面给压力。你第一反应通常是：",
+    options: [
+      { text: "先主动摸一枪，不能让他们舒服展开。", score: { aggression: 2, risk: 2, chaos: 1 } },
+      { text: "先交技能拖一下，利用自己的道具对枪。", score: { efficiency: 2, stability: 1, aggression: 1 } },
+      { text: "尽量活住，call队友回防一起解决。", score: { stability: 2, teamplay: 2, efficiency: 1 } },
+      { text: "先把读到的信息报满，思考全局的情况。", score: { teamplay: 2, efficiency: 1, chaos: 1 } }
+    ]
+  },
+  {
+    text: "4 打 5 回防残局里，你最常见的处理方式是：",
+    options: [
+      { text: "找 timing 硬打，我的瞄准就是酱味大鸡。", score: { aggression: 2, risk: 2, chaos: 1 } },
+      { text: "等道具后再铺开枪线，尽量把回合压缩到可控。", score: { efficiency: 2, stability: 1, aggression: 1 } },
+      { text: "一定要等人齐技能齐，再一起灌进去。", score: { teamplay: 2, stability: 2, efficiency: 1 } },
+      { text: "我会指挥把回防路线和站位重新安排清楚。", score: { teamplay: 2, efficiency: 2, stability: 1 } }
+    ]
+  },
+  {
+    text: "中期控到地图空间，但还没拿到首杀。你更愿意：",
+    options: [
+      { text: "继续往前顶，逼对面对枪，把地图控制优势转化为人数差。", score: { aggression: 2, risk: 1, chaos: 1 } },
+      { text: "根据地图控制情况打击弱势侧。", score: { efficiency: 2, stability: 1, aggression: 1 } },
+      { text: "继续扩展地图控制优势，让全队保留所有选择。", score: { teamplay: 2, stability: 2, efficiency: 1 } },
+      { text: "根据对面露出的信息，先不动并布置下一步的战术。", score: { efficiency: 2, chaos: 1, teamplay: 1 } }
+    ]
+  },
+  {
+    text: "连续掉了几分，暂停里你最可能说的是：",
+    options: [
+      { text: "下一分直接提速狠狠干，先把气势打回来。", score: { aggression: 2, risk: 1, chaos: 2 } },
+      { text: "我们现在浪费太多，先把枪线和技能顺序梳理好。", score: { efficiency: 2, stability: 1, teamplay: 1 } },
+      { text: "先把配合和补枪站位统一，别各打各的。", score: { teamplay: 2, stability: 2, efficiency: 1 } },
+      { text: "我已经阅读了所有内容，听我指挥。", score: { efficiency: 2, teamplay: 1, chaos: 1 } }
+    ]
+  },
+  {
+    text: "队伍进了经济局，怎么去翻盘：",
+    options: [
+      { text: "我起个正义准完了，ez。", score: { aggression: 2, risk: 2, chaos: 1 } },
+      { text: "一勾一打，来点骚套路。", score: { efficiency: 2, stability: 1, teamplay: 1 } },
+      { text: "补枪！！！！靠人数交换把回合打长。", score: { teamplay: 2, stability: 2, efficiency: 1 } },
+      { text: "先散开找信息，锁定弱侧后再突然爆一波。", score: { efficiency: 2, chaos: 1, aggression: 1 } }
+    ]
+  },
+  {
+    text: "队友进点白给后，你下一步通常会：",
+    options: [
+      { text: "立刻补上去，不能让进攻节奏断。", score: { aggression: 2, risk: 1, chaos: 1 } },
+      { text: "只有在技能能保我换到时才补那枪。", score: { efficiency: 2, stability: 1, teamplay: 1 } },
+      { text: "先控制住节奏，避免直接打成乱局。", score: { stability: 2, teamplay: 1, efficiency: 1 } },
+      { text: "在另一侧去抓对面转点的timing。", score: { efficiency: 2, chaos: 2, aggression: 1 } }
+    ]
+  },
+  {
+    text: "2 打 2 的后期回合里，你最常依赖的是：",
+    options: [
+      { text: "我准完了，知豆不。", score: { aggression: 2, risk: 1, chaos: 1 } },
+      { text: "看看有没有机会抓timing，只打最稳的枪。", score: { efficiency: 2, stability: 1, aggression: 1 } },
+      { text: "跟队友形成互补枪线，让补枪解决问题。", score: { teamplay: 2, stability: 2, efficiency: 1 } },
+      { text: "靠时间和地图压力把对面逼出破绽。", score: { efficiency: 2, chaos: 1, stability: 1 } }
+    ]
+  },
+  {
+    text: "打对面半起局时，你最在意的是：",
+    options: [
+      { text: "我是大枪我怕他吗，降维打击！", score: { aggression: 2, risk: 1, chaos: 1 } },
+      { text: "仔细搜点排查，你以为你是大明星吗不搜点。", score: { efficiency: 2, stability: 2 } },
+      { text: "队形必须完整，不能让对面拿到长枪。", score: { teamplay: 2, stability: 1, efficiency: 1 } },
+      { text: "先把所有可能的陷阱骗出来，再慢慢找弱侧一波。", score: { stability: 2, efficiency: 1, chaos: 1 } }
+    ]
+  },
+  {
+    text: "你拿着大狙，但对面一直不来你的线。你更可能：",
+    options: [
+      { text: "主动换位去找人，我要抓着对面杀。", score: { aggression: 2, risk: 1, chaos: 1 } },
+      { text: "地图控制为主，继续架着。", score: { efficiency: 2, stability: 1 } },
+      { text: "叫个保镖，寻求击杀。", score: { teamplay: 2, stability: 1, efficiency: 1 } },
+      { text: "不强行追人，用威慑力卡他们转点。", score: { efficiency: 2, teamplay: 1, chaos: 1 } }
+    ]
+  },
+  {
+    text: "这张图己方信息能力偏弱，你通常会怎么补：",
+    options: [
+      { text: "自己肉身去拿信息，我的瞄准就是信息。", score: { aggression: 2, risk: 1, chaos: 1 } },
+      { text: "靠技能和站位把信息做得更省更准。", score: { efficiency: 2, stability: 1, teamplay: 1 } },
+      { text: "让全队沟通密一点，弥补信息不足。", score: { teamplay: 2, stability: 2, efficiency: 1 } },
+      { text: "把回合打慢一点，靠蠕动拿信息。", score: { efficiency: 2, chaos: 1, teamplay: 1 } }
+    ]
+  },
+  {
+    text: "1v2 的残局里，你更像哪种人：",
+    options: [
+      { text: "提速抓非常规timing，1v2的枪线压力就还行吧。", score: { aggression: 2, risk: 2 } },
+      { text: "利用包点和技能，强行做成最值的一枪。", score: { efficiency: 2, stability: 1 } },
+      { text: "反复换位，逼他们一点点走进我的节奏。", score: { stability: 2, teamplay: 1, efficiency: 1 } },
+      { text: "越乱越好，我会故意把回合拖进混战。", score: { chaos: 2, efficiency: 1, risk: 1 } }
+    ]
+  },
+  {
+    text: "队里状态最好的那个人想在赛点干拉。你会：",
+    options: [
+      { text: "放他去打，关键分就该靠大心脏。", score: { aggression: 1, risk: 2, chaos: 2 } },
+      { text: "只有那枪足够值时我才会赞同。", score: { efficiency: 2, stability: 1 } },
+      { text: "可以打，但必须有技能和补枪兜底。", score: { teamplay: 2, stability: 1, efficiency: 1 } },
+      { text: "不许打，不如直接按更稳的战术来拿这分。", score: { stability: 2, teamplay: 1, efficiency: 2 } }
+    ]
+  },
+  {
+    text: "防守半场被打得有点乱，什么样的一分最能帮你重置节奏：",
+    options: [
+      { text: "突然提一波前压，先把他们打懵。", score: { aggression: 2, risk: 1, chaos: 2 } },
+      { text: "一波处理非常干净的地图控制。", score: { efficiency: 2, stability: 1, aggression: 1 } },
+      { text: "一个人人都知道该怎么打的简单交叉火力。", score: { teamplay: 2, stability: 2, efficiency: 1 } },
+      { text: "抓他们习惯来一波爆爆爆！", score: { efficiency: 1, chaos: 2, risk: 1 } }
+    ]
+  },
+  {
+    text: "训练赛里你最喜欢解决哪类问题：",
+    options: [
+      { text: "怎么更快把包点占领。", score: { aggression: 2, risk: 1, chaos: 1 } },
+      { text: "怎么把每个小优势都稳稳换成收益。", score: { efficiency: 2, stability: 1 } },
+      { text: "怎么让五个人像一个体系一样动。", score: { teamplay: 2, stability: 2, efficiency: 1 } },
+      { text: "怎么提前看穿他们下一拍要干嘛。", score: { efficiency: 2, chaos: 1, teamplay: 1 } }
+    ]
+  },
+  {
+    text: "队友今天手感很差，开局总掉。你更习惯怎么补：",
+    options: [
+      { text: "我来处理第一枪线。", score: { aggression: 2, risk: 1, chaos: 1 } },
+      { text: "把回合指挥成更容易打出侧身和背身，让队友恢复手感。", score: { efficiency: 2, stability: 1, teamplay: 1 } },
+      { text: "跟他站一起，给他自信。", score: { teamplay: 2, stability: 2 } },
+      { text: "从对面针对他的方式里反抓一波。", score: { efficiency: 2, chaos: 1, risk: 1 } }
+    ]
+  },
+  {
+    text: "你最喜欢的绕后价值通常是什么：",
+    options: [
+      { text: "抓 timing 直接把对方全图的节奏打乱。", score: { aggression: 2, risk: 1, chaos: 2 } },
+      { text: "刚好切断转点，让对方不敢回防。", score: { efficiency: 2, stability: 1 } },
+      { text: "主要是帮正面获得更好的对枪环境。", score: { teamplay: 2, stability: 1, efficiency: 1 } },
+      { text: "拿绕后的信息去重新布置战术。", score: { chaos: 2, efficiency: 1, teamplay: 1 } }
+    ]
+  },
+  {
+    text: "别人最容易用哪句话形容你状态好的时候：",
+    options: [
+      { text: "你开了？", score: { aggression: 2, risk: 1, chaos: 1 } },
+      { text: "你好会抓timing，你是不是透视。", score: { efficiency: 2, stability: 1 } },
+      { text: "跟你打游戏很轻松。", score: { teamplay: 2, stability: 2 } },
+      { text: "你可以阅读所有的队伍。", score: { efficiency: 2, chaos: 1, teamplay: 1 } }
+    ]
+  },
+  {
+    text: "决胜图最后一分，你最想靠什么赢：",
+    options: [
+      { text: "戍卫前顶，我是zmjjkk", score: { aggression: 2, risk: 2, chaos: 1 } },
+      { text: "我来打出关键击杀，一个也可以。", score: { efficiency: 2, aggression: 1, stability: 1 } },
+      { text: "五个人动作完全统一的像一个人。", score: { teamplay: 2, stability: 2, efficiency: 1 } },
+      { text: "我阅读了一切。", score: { efficiency: 2, stability: 2, teamplay: 1 } }
+    ]
+  },
+  {
+    text: "回合彻底脱离原计划后，你最依赖的能力是：",
+    options: [
+      { text: "继续提速，用击杀重获优势。", score: { aggression: 2, chaos: 2, risk: 1 } },
+      { text: "整理乱局的信息，重新部署。", score: { efficiency: 2, stability: 1 } },
+      { text: "先让队友冷静。", score: { teamplay: 2, stability: 2 } },
+      { text: "顺着混乱往下打，反而更容易出机会。", score: { chaos: 2, efficiency: 1, risk: 1 } }
+    ]
+  }
+];
+
+
+window.VAPITI_STAGE2_QUESTIONS = {
+  entry: [
+    {
+      text: "如果只能选一个最代表你突破风格的英雄，你会锁：",
+      options: [
+        { text: "Raze，能炸进去就绝不慢慢磨。", favoriteAgent: "Raze", score: { aggression: 2, chaos: 2, risk: 1 }, playerBoost: { jinggg: 2 } },
+        { text: "Yoru，喜欢靠怪 timing 和乱战打穿。", favoriteAgent: "Yoru", score: { chaos: 2, risk: 2, aggression: 1 }, playerBoost: { jawgemo: 2 } },
+        { text: "Jett，纯净瞄准摧毁一切。", favoriteAgent: "Jett", score: { aggression: 2, efficiency: 1, stability: 1 }, playerBoost: { zmjjkk: 1, aspas: 1, t3xture: 1 } },
+        { text: "Phoenix，我要的是正面推进和自给自足。", favoriteAgent: "Phoenix", score: { aggression: 1, efficiency: 1, chaos: 1 }, playerBoost: { aspas: 1, t3xture: 1 } }
+      ]
+    },
+    {
+      text: "哪种首杀方式最像你？",
+      options: [
+        { text: "看起来像在赌，但我就是敢硬开。", score: { aggression: 2, risk: 2 }, playerBoost: { zmjjkk: 2 } },
+        { text: "技能和枪线都铺好后，一枪把人带走。", score: { efficiency: 2, stability: 1 }, playerBoost: { aspas: 2 } },
+        { text: "一波把点内直接炸乱，对面根本站不住。", score: { aggression: 1, chaos: 2, risk: 1 }, playerBoost: { jinggg: 2 } },
+        { text: "乱战高手，对方根本反应不过来就死了。", score: { chaos: 2, risk: 2 }, playerBoost: { jawgemo: 1, t3xture: 1 } }
+      ]
+    },
+    {
+      text: "如果赢比赛，下面哪种评价你最能接受？",
+      options: [
+        { text: "这也敢操作？你是不是疯了。", score: { risk: 2, aggression: 1 }, playerBoost: { zmjjkk: 2 } },
+        { text: "吃资源，但基本都能打回价值。", score: { efficiency: 2, stability: 1 }, playerBoost: { aspas: 2 } },
+        { text: "推进压迫感太强，对面根本喘不过气。", score: { aggression: 1, chaos: 2 }, playerBoost: { jinggg: 2 } },
+        { text: "你的节奏怪得连队友都要适应你。", score: { chaos: 2, risk: 1 }, playerBoost: { jawgemo: 2 } }
+      ]
+    },
+    {
+      text: "指挥说“我们打a/b吧”，你听到的是：",
+      options: [
+        { text: "我是皮蛋，我来拉枪线。", score: { aggression: 2, risk: 1 }, playerBoost: { zmjjkk: 2 } },
+        { text: "我去把最有用的那个宰了。", score: { efficiency: 2, stability: 1 }, playerBoost: { aspas: 2 } },
+        { text: "进去杀完。", score: { aggression: 1, chaos: 2 }, playerBoost: { jinggg: 2 } },
+        { text: "不听，我有自己的节奏。", score: { chaos: 2, risk: 2 }, playerBoost: { jawgemo: 1, t3xture: 1 } }
+      ]
+    },
+    {
+      text: "你觉得自己和其他突破位最大的区别是：",
+      options: [
+        { text: "我是真的敢开第一枪。", score: { aggression: 2, risk: 2 }, playerBoost: { zmjjkk: 2 } },
+        { text: "我打出来的收益更干净更稳定。", score: { efficiency: 2, stability: 1 }, playerBoost: { aspas: 1 } },
+        { text: "我一进点，整个回合立刻会变乱。", score: { aggression: 1, chaos: 2 }, playerBoost: { jinggg: 2 } },
+        { text: "我不是最疯，但我是最稳定的前压火力。", score: { stability: 2, efficiency: 1 }, playerBoost: { t3xture: 3 } }
+      ]
+    }
+  ],
+  carry: [
+    {
+      text: "如果一个英雄最能代表你的 Carry 气质，你会选：",
+      options: [
+        { text: "Omen，想法和手感都要有自由度。", favoriteAgent: "Omen", score: { chaos: 2, efficiency: 1, risk: 1 }, playerBoost: { tenz: 2 } },
+        { text: "Jett，正面明星位必须打出压制。", favoriteAgent: "Jett", score: { aggression: 2, efficiency: 1, stability: 1 }, playerBoost: { demon1: 1, tenz: 1 } },
+        { text: "Chamber，准度和威慑力最重要。", favoriteAgent: "Chamber", score: { efficiency: 2, stability: 2 }, playerBoost: { demon1: 2 } },
+        { text: "Raze，Carry 也可以靠爆发和灵感。", favoriteAgent: "Raze", score: { aggression: 1, chaos: 1, risk: 1 }, playerBoost: { tenz: 1 } }
+      ]
+    },
+    {
+      text: "你状态最好的时候，通常给人的感觉是：",
+      options: [
+        { text: "整张图都被我压着打。", score: { efficiency: 2, stability: 2 }, playerBoost: { demon1: 2 } },
+        { text: "回合会一直被我的灵感改写。", score: { chaos: 2, aggression: 1 }, playerBoost: { tenz: 2 } },
+        { text: "关键枪基本都像提前算好了一样。", score: { efficiency: 2, aggression: 1 }, playerBoost: { demon1: 2 } },
+        { text: "高光很多，而且都很不像常规打法。", score: { chaos: 2, risk: 1 }, playerBoost: { tenz: 2 } }
+      ]
+    },
+    {
+      text: "作为队里火力核心，你残局更像：",
+      options: [
+        { text: "把回合压成最有价值的一波爆点。", score: { efficiency: 2, stability: 1 }, playerBoost: { demon1: 2 } },
+        { text: "靠移动、节奏和感觉一路骗过去。", score: { chaos: 2, risk: 1 }, playerBoost: { tenz: 2 } },
+        { text: "只要我没急，对面早晚会先崩。", score: { efficiency: 2, stability: 2 }, playerBoost: { demon1: 2 } },
+        { text: "手感上来了，残局会被我打得很华丽。", score: { chaos: 2, aggression: 1 }, playerBoost: { tenz: 2 } }
+      ]
+    },
+    {
+      text: "下面哪句夸你，你最认：",
+      options: [
+        { text: "卧槽抗渗开播了。", score: { efficiency: 2, stability: 2 }, playerBoost: { demon1: 3 } },
+        { text: "这波投稿流年c。", score: { chaos: 2, risk: 1 }, playerBoost: { tenz: 3 } },
+        { text: "吃资源但是全杀完了，我没话说。", score: { stability: 2, efficiency: 1 }, playerBoost: { demon1: 2 } },
+        { text: "没人能想到你能这么玩。", score: { aggression: 1, chaos: 2 }, playerBoost: { tenz: 2 } }
+      ]
+    },
+    {
+      text: "如果队伍要专门喂你打输出，你最希望他们给的是：",
+      options: [
+        { text: "更干净的结构，让我每次开枪都能赚。", score: { efficiency: 2, stability: 1, teamplay: 1 }, playerBoost: { demon1: 2 } },
+        { text: "更大的自由度，让我顺着感觉接管回合。", score: { chaos: 2, risk: 1 }, playerBoost: { tenz: 2 } },
+        { text: "更稳的铺垫，我来负责把回合打死。", score: { stability: 2, efficiency: 1 }, playerBoost: { demon1: 2 } },
+        { text: "给我创造回合的空间，而不只是收尾。", score: { aggression: 1, chaos: 2 }, playerBoost: { tenz: 2 } }
+      ]
+    }
+  ],
+  igl: [
+    {
+      text: "如果一个英雄最像你的指挥风格，你会选：",
+      options: [
+        { text: "Omen，慢节奏控图和中期变奏都得能管。", favoriteAgent: "Omen", score: { stability: 2, efficiency: 1, teamplay: 1 }, playerBoost: { boaster: 2 } },
+        { text: "Sova，信息足够多才能更准确的打击。", favoriteAgent: "Sova", score: { efficiency: 2, chaos: 1, risk: 1 }, playerBoost: { nobody: 2 } },
+        { text: "Viper，精准而优雅，我要每一个环节都完美。", favoriteAgent: "Viper", score: { stability: 2, teamplay: 1, efficiency: 1 }, playerBoost: { boaster: 2 } },
+        { text: "Fade，信息要够，但我也想保留赌博空间。", favoriteAgent: "Fade", score: { risk: 2, chaos: 1, efficiency: 1 }, playerBoost: { nobody: 2 } }
+      ]
+    },
+    {
+      text: "回合开始失控时，你最常见的指挥反应是：",
+      options: [
+        { text: "先让大家停下来，避免进一步失控。", score: { stability: 2, teamplay: 2 }, playerBoost: { boaster: 2 } },
+        { text: "抓那一拍信息空档，直接开更大胆的赌。", score: { efficiency: 1, risk: 2, chaos: 1 }, playerBoost: { nobody: 2 } },
+        { text: "立刻思考新的战术。", score: { stability: 2, efficiency: 1, teamplay: 1 }, playerBoost: { boaster: 2 } },
+        { text: "大家有什么好的想法吗，我没招了你们都不听指挥。", score: { chaos: 1, risk: 2, efficiency: 1 }, playerBoost: { nobody: 2 } }
+      ]
+    },
+    {
+      text: "一个好暂停在你嘴里更像：",
+      options: [
+        { text: "思路清、节奏稳、人人都能马上执行。", score: { teamplay: 2, stability: 2 }, playerBoost: { boaster: 3 } },
+        { text: "信息多、读点准，而且愿意多压一步。", score: { efficiency: 2, risk: 1, chaos: 1 }, playerBoost: { nobody: 3 } },
+        { text: "把整套体系重新压回正轨。", score: { stability: 2, teamplay: 1, efficiency: 1 }, playerBoost: { boaster: 2 } },
+        { text: "抓对面以为安全的地方打一波。", score: { risk: 2, chaos: 1, efficiency: 1 }, playerBoost: { nobody: 2 } }
+      ]
+    },
+    {
+      text: "哪种评价最像你？",
+      options: [
+        { text: "你能把战术打得特别顺。", score: { stability: 2, teamplay: 2 }, playerBoost: { boaster: 3 } },
+        { text: "你总能看到别人不敢信的信息线。", score: { efficiency: 2, risk: 1, chaos: 1 }, playerBoost: { nobody: 3 } },
+        { text: "你在乱局里也能让队伍冷静下来。", score: { stability: 2, teamplay: 1 }, playerBoost: { boaster: 2 } },
+        { text: "你读对了的时候是像透视一样，但是读错了就是地狱。", score: { risk: 2, chaos: 1 }, playerBoost: { nobody: 2 } }
+      ]
+    },
+    {
+      text: "哪种战术胜利会让你最爽？",
+      options: [
+        { text: "整张图都被我的节奏慢慢压死。", score: { stability: 2, teamplay: 2 }, playerBoost: { boaster: 3 } },
+        { text: "提前读到转点，像有读心术一样。", score: { efficiency: 2, risk: 1, chaos: 1 }, playerBoost: { nobody: 3 } },
+        { text: "五个人像同一个系统一样运转。", score: { teamplay: 2, stability: 2 }, playerBoost: { boaster: 2 } },
+        { text: "用更冒险的信息博弈打出更高收益。", score: { efficiency: 1, risk: 2, chaos: 1 }, playerBoost: { nobody: 2 } }
+      ]
+    }
+  ],
+  system: [
+    {
+      text: "如果一个英雄最像你的体系位身份，你会选：",
+      options: [
+        { text: "Cypher，守点、残局、兜底都得拉满。", favoriteAgent: "Cypher", score: { stability: 2, teamplay: 1, efficiency: 1 }, playerBoost: { chichoo: 2 } },
+        { text: "Killjoy，技能顺序和团队价值最重要。", favoriteAgent: "Killjoy", score: { efficiency: 2, stability: 1, teamplay: 1 }, playerBoost: { siufatbb: 2 } },
+        { text: "Sage，我愿意把自己完全放进体系里。", favoriteAgent: "Sage", score: { teamplay: 2, stability: 2 }, playerBoost: { siufatbb: 2 } },
+        { text: "Sova，我想做的是高质量补位型价值。", favoriteAgent: "Sova", score: { efficiency: 2, teamplay: 1 }, playerBoost: { chichoo: 1, siufatbb: 1 } }
+      ]
+    },
+    {
+      text: "哪种体系回合最像你的价值？",
+      options: [
+        { text: "我守到最后还会完成残局。", score: { stability: 2, efficiency: 1 }, playerBoost: { chichoo: 3 } },
+        { text: "数据一般，但全队会因为我更顺。", score: { teamplay: 2, efficiency: 1 }, playerBoost: { siufatbb: 3 } },
+        { text: "我能把回防或守点拖成我擅长的慢打，消耗对方耐心。", score: { stability: 2, teamplay: 1 }, playerBoost: { chichoo: 2 } },
+        { text: "我就是体系里的那块补丁，哪里缺补哪里。", score: { teamplay: 2, stability: 1 }, playerBoost: { siufatbb: 2 } }
+      ]
+    },
+    {
+      text: "哪种评价最贴你？",
+      options: [
+        { text: "这个点有你根本进不来。", score: { stability: 2, efficiency: 1 }, playerBoost: { chichoo: 3 } },
+        { text: "你总能给队伍贡献看不到但很关键的价值。", score: { teamplay: 2, efficiency: 1 }, playerBoost: { siufatbb: 3 } },
+        { text: "1v2的残局？不用看已经赢了。", score: { stability: 2, teamplay: 1 }, playerBoost: { chichoo: 2 } },
+        { text: "你完全是simon。", score: { teamplay: 2, stability: 1 }, playerBoost: { siufatbb: 2 } }
+      ]
+    },
+    {
+      text: "教练说基础功不够细，你会先补哪块？",
+      options: [
+        { text: "守点纪律和存活能力。", score: { stability: 2, efficiency: 1 }, playerBoost: { chichoo: 2 } },
+        { text: "技能时机和全队的小配合收益。", score: { efficiency: 2, teamplay: 1 }, playerBoost: { siufatbb: 2 } },
+        { text: "残局站位和抗乱局能力。", score: { stability: 2, teamplay: 1 }, playerBoost: { chichoo: 2 } },
+        { text: "怎么让自己的角色更好贴合全队结构。", score: { teamplay: 2, stability: 1 }, playerBoost: { siufatbb: 2 } }
+      ]
+    },
+    {
+      text: "下面哪句夸你你会最开心？",
+      options: [
+        { text: "核心。", score: { stability: 2, efficiency: 1 }, playerBoost: { chichoo: 3 } },
+        { text: "团队价值拉满。", score: { teamplay: 2, stability: 1 }, playerBoost: { siufatbb: 3 } },
+        { text: "残局大师。", score: { stability: 2, teamplay: 1 }, playerBoost: { chichoo: 2 } },
+        { text: "平地起惊雷。", score: { teamplay: 2, efficiency: 1 }, playerBoost: { siufatbb: 2 } }
+      ]
+    }
+  ],
+  wildcard: [
+    {
+      text: "如果一个英雄最像你的自由人味道，你会是：",
+      options: [
+        { text: "Yoru，我就喜欢把回合打成怪东西。", favoriteAgent: "Yoru", score: { chaos: 2, risk: 2, aggression: 1 }, playerBoost: { k1ra: 1, forsaken: 1 } },
+        { text: "Raze，能摇摆也能爆点，越乱越好。", favoriteAgent: "Raze", score: { aggression: 2, chaos: 2 }, playerBoost: { forsaken: 2 } },
+        { text: "Cypher，我是那种会主动找人的哨位。", favoriteAgent: "Cypher", score: { aggression: 1, efficiency: 1, stability: 1 }, playerBoost: { happywei: 2 } },
+        { text: "Breach，怪节奏最好还能带点指挥味。", favoriteAgent: "Breach", score: { teamplay: 1, chaos: 2, risk: 1 }, playerBoost: { k1ra: 2 } }
+      ]
+    },
+    {
+      text: "哪种自由人价值最像你？",
+      options: [
+        { text: "角色和英雄池深，我能玩所有的位置。", score: { chaos: 2, efficiency: 1 }, playerBoost: { forsaken: 3 } },
+        { text: "决斗指挥，我兼任进点，信息和指挥。", score: { risk: 1, chaos: 2, teamplay: 1 }, playerBoost: { k1ra: 3 } },
+        { text: "哨位位也能主动去拿人数差距。", score: { aggression: 2, efficiency: 1, stability: 1 }, playerBoost: { happywei: 3 } },
+        { text: "只要回合一乱，我就更容易打出东西。", score: { chaos: 2, risk: 1 }, playerBoost: { forsaken: 1, k1ra: 1 } }
+      ]
+    },
+    {
+      text: "哪种“缺点”你最能接受？",
+      options: [
+        { text: "太难预测，正常准备很难防。", score: { chaos: 2, risk: 1 }, playerBoost: { forsaken: 3 } },
+        { text: "很难一句话定义。", score: { chaos: 2, teamplay: 1 }, playerBoost: { k1ra: 3 } },
+        { text: "把把前顶。", score: { aggression: 2, risk: 1 }, playerBoost: { happywei: 3 } },
+        { text: "打不懂战术，但是你可以赢。", score: { chaos: 2, risk: 2 }, playerBoost: { forsaken: 1, k1ra: 1 } }
+      ]
+    },
+    {
+      text: "哪种上限最像你的比赛内容？",
+      options: [
+        { text: "我几乎什么都能补，什么都能打。", score: { chaos: 2, efficiency: 1 }, playerBoost: { forsaken: 3 } },
+        { text: "我能一边读图一边像决斗位那样出手。", score: { risk: 2, teamplay: 1, chaos: 1 }, playerBoost: { k1ra: 3 } },
+        { text: "我能在侧翼位靠反应和枪法先把人拿了。", score: { aggression: 2, efficiency: 1 }, playerBoost: { happywei: 3 } },
+        { text: "只要局面开始扭，我就更有机会接管。", score: { chaos: 2, risk: 1 }, playerBoost: { forsaken: 1, happywei: 1 } }
+      ]
+    },
+    {
+      text: "下面哪个标签你最愿意认？",
+      options: [
+        { text: "全英雄大师。", score: { chaos: 2, efficiency: 1 }, playerBoost: { forsaken: 4 } },
+        { text: "超强大脑。", score: { teamplay: 1, chaos: 2, risk: 1 }, playerBoost: { k1ra: 4 } },
+        { text: "主动型火力哨位。", score: { aggression: 2, efficiency: 1, stability: 1 }, playerBoost: { happywei: 4 } },
+        { text: "混沌。", score: { chaos: 2, risk: 1 }, playerBoost: { forsaken: 1, k1ra: 1 } }
+      ]
+    }
+  ]
+};
+
+
+window.VAPITI_ARCHETYPES = [
+  {
+    key: "entry",
+    name: "极致进攻核",
+    traits: {
+      aggression: 5,
+      risk: 4,
+      efficiency: 2,
+      stability: 2,
+      teamplay: 2,
+      chaos: 4
+    }
+  },
+  {
+    key: "carry",
+    name: "稳定Carry核",
+    traits: {
+      aggression: 4,
+      risk: 2,
+      efficiency: 5,
+      stability: 4,
+      teamplay: 2,
+      chaos: 2
+    }
+  },
+  {
+    key: "igl",
+    name: "战术大脑 / IGL型",
+    traits: {
+      aggression: 2,
+      risk: 2,
+      efficiency: 4,
+      stability: 5,
+      teamplay: 5,
+      chaos: 2
+    }
+  },
+  {
+    key: "system",
+    name: "完美体系型选手",
+    traits: {
+      aggression: 2,
+      risk: 1,
+      efficiency: 4,
+      stability: 5,
+      teamplay: 5,
+      chaos: 1
+    }
+  },
+  {
+    key: "wildcard",
+    name: "自由人 / 不可预测型",
+    traits: {
+      aggression: 4,
+      risk: 5,
+      efficiency: 2,
+      stability: 1,
+      teamplay: 2,
+      chaos: 5
+    }
+  }
+];
+
+
+window.VAPITI_PLAYERS = [
+  {
+    id: "zmjjkk",
+    name: "zmjjkk",
+    categoryKey: "entry",
+    image: "./assets/images/zmjjkk.png",
+    titleCn: "你的结果是 zmjjkk 型选手",
+    descriptionCn: "你最像那种一开局就要把对面顶回去的前点爆破手。高风险、高速度、第一身位硬拿空间，比赛节奏经常被你直接拉满。",
+    keywordsCn: ["先手开门", "高风险", "爆发压制"],
+    traits: {
+      aggression: 5,
+      risk: 5,
+      efficiency: 3,
+      stability: 2,
+      teamplay: 2,
+      chaos: 4
+    }
+  },
+  {
+    id: "aspas",
+    name: "aspas",
+    categoryKey: "entry",
+    image: "./assets/images/aspas.png",
+    titleCn: "你的结果是 aspas 型选手",
+    descriptionCn: "你不是乱冲型前压，而是资源吃满后把击杀稳定兑现的核心终结点。比起赌，你更擅长把每个回合打成高效率收割。",
+    keywordsCn: ["高效击杀", "稳定核心", "资源兑现"],
+    traits: {
+      aggression: 4,
+      risk: 3,
+      efficiency: 5,
+      stability: 5,
+      teamplay: 3,
+      chaos: 2
+    }
+  },
+  {
+    id: "jinggg",
+    name: "jinggg",
+    categoryKey: "entry",
+    image: "./assets/images/jinggg.png",
+    titleCn: "你的结果是 jinggg 型选手",
+    descriptionCn: "你身上有很重的 Raze 味道。进点就是往前顶，靠爆炸式身位和持续前压把防守直接冲散，越乱越像你的主场。",
+    keywordsCn: ["Raze压制", "爆点先锋", "混乱制造"],
+    traits: {
+      aggression: 5,
+      risk: 4,
+      efficiency: 3,
+      stability: 2,
+      teamplay: 3,
+      chaos: 5
+    }
+  },
+  {
+    id: "jawgemo",
+    name: "jawgemo",
+    categoryKey: "entry",
+    image: "./assets/images/jawgemo.png",
+    titleCn: "你的结果是 jawgemo 型选手",
+    descriptionCn: "你擅长把标准回合打成非标准。奇怪的 timing、Yoru 味很重的切入方式、乱战中的强对枪能力，都是你最危险的地方。",
+    keywordsCn: ["Yoru节奏", "乱战高手", "非常规"],
+    traits: {
+      aggression: 4,
+      risk: 4,
+      efficiency: 3,
+      stability: 2,
+      teamplay: 3,
+      chaos: 5
+    }
+  },
+  {
+    id: "t3xture",
+    name: "t3xture",
+    categoryKey: "entry",
+    image: "./assets/images/t3xture.png",
+    titleCn: "你的结果是 t3xture 型选手",
+    descriptionCn: "你也是前压位，但不是赌徒型。你的强点在于持续、干净、低失误的输出，能一直给队伍提供可靠的突破效率。",
+    keywordsCn: ["稳定输出", "干净突破", "持续压制"],
+    traits: {
+      aggression: 4,
+      risk: 2,
+      efficiency: 4,
+      stability: 5,
+      teamplay: 2,
+      chaos: 2
+    }
+  },
+  {
+    id: "demon1",
+    name: "demon1",
+    categoryKey: "carry",
+    image: "./assets/images/demon1.png",
+    titleCn: "你的结果是 demon1 型选手",
+    descriptionCn: "你是那种会给对面压迫感的核心火力点。枪很硬，思路很稳，赢回合的方式不是花，而是靠持续的高压和稳定兑现。",
+    keywordsCn: ["压迫核心", "稳定火力", "明星Carry"],
+    traits: {
+      aggression: 4,
+      risk: 2,
+      efficiency: 5,
+      stability: 5,
+      teamplay: 2,
+      chaos: 1
+    }
+  },
+  {
+    id: "tenz",
+    name: "tenz",
+    categoryKey: "carry",
+    image: "./assets/images/tenz.png",
+    titleCn: "你的结果是 tenz 型选手",
+    descriptionCn: "你更像高天花板的灵感型 Carry。Omen 体系也能打，操作和感觉驱动很强，回合常常会因为你的灵感路线突然改写。",
+    keywordsCn: ["灵感上限", "华丽操作", "创造型Carry"],
+    traits: {
+      aggression: 4,
+      risk: 3,
+      efficiency: 4,
+      stability: 3,
+      teamplay: 2,
+      chaos: 4
+    }
+  },
+  {
+    id: "boaster",
+    name: "boaster",
+    categoryKey: "igl",
+    image: "./assets/images/boaster.png",
+    titleCn: "你的结果是 boaster 型选手",
+    descriptionCn: "你偏慢节奏、重结构、重战术层。你不是靠赌把回合打赢，而是靠组织、控制和稳定的地图理解一步步把对面逼进死角。",
+    keywordsCn: ["慢节奏", "重结构", "战术核心"],
+    traits: {
+      aggression: 1,
+      risk: 1,
+      efficiency: 4,
+      stability: 5,
+      teamplay: 5,
+      chaos: 1
+    }
+  },
+  {
+    id: "nobody",
+    name: "nobody",
+    categoryKey: "igl",
+    image: "./assets/images/nobody.png",
+    titleCn: "你的结果是 nobody 型选手",
+    descriptionCn: "你也是战术脑，但更敢信息赌博。你会用更冒险的地图判断和更激进的读点去拆对面节奏，风险比传统 IGL 更高。",
+    keywordsCn: ["信息博弈", "高风险读点", "灵活指挥"],
+    traits: {
+      aggression: 2,
+      risk: 3,
+      efficiency: 4,
+      stability: 4,
+      teamplay: 4,
+      chaos: 3
+    }
+  },
+  {
+    id: "chichoo",
+    name: "chichoo",
+    categoryKey: "system",
+    image: "./assets/images/chichoo.png",
+    titleCn: "你的结果是 chichoo 型选手",
+    descriptionCn: "你是体系里最关键的地基型选手。哨位思维、强残局、强站位，能在最乱的时候把回合重新稳住。",
+    keywordsCn: ["体系地基", "哨位残局", "超稳守点"],
+    traits: {
+      aggression: 2,
+      risk: 1,
+      efficiency: 4,
+      stability: 5,
+      teamplay: 5,
+      chaos: 1
+    }
+  },
+  {
+    id: "siufatbb",
+    name: "siufatbb",
+    categoryKey: "system",
+    image: "./assets/images/siufatbb.png",
+    titleCn: "你的结果是 siufatbb 型选手",
+    descriptionCn: "你不是为了数据打比赛，而是为了队伍形状打比赛。低 ACS 可以接受，但团队价值、工具价值和体系完整度必须拉满。",
+    keywordsCn: ["体系优先", "团队价值", "牺牲型"],
+    traits: {
+      aggression: 1,
+      risk: 1,
+      efficiency: 4,
+      stability: 4,
+      teamplay: 5,
+      chaos: 1
+    }
+  },
+  {
+    id: "forsaken",
+    name: "forsaken",
+    categoryKey: "wildcard",
+    image: "./assets/images/forsaken.png",
+    titleCn: "你的结果是 forsaken 型选手",
+    descriptionCn: "你是那种角色池深到可以随时改剧本的人。位置、英雄、节奏全都能切，真正的可怕点是对面根本猜不到你下一步是什么。",
+    keywordsCn: ["超深英雄池", "全能自由人", "不可预测"],
+    traits: {
+      aggression: 5,
+      risk: 5,
+      efficiency: 4,
+      stability: 2,
+      teamplay: 3,
+      chaos: 5
+    }
+  },
+  {
+    id: "k1ra",
+    name: "k1ra",
+    categoryKey: "wildcard",
+    image: "./assets/images/k1ra.png",
+    titleCn: "你的结果是 k1ra 型选手",
+    descriptionCn: "你是决斗位脑子和指挥脑子混在一起的混合体。既敢打，又爱想，回合经常被你用非常规脑回路直接扭成另一种样子。",
+    keywordsCn: ["混合大脑", "决斗+指挥", "怪节奏"],
+    traits: {
+      aggression: 3,
+      risk: 4,
+      efficiency: 3,
+      stability: 2,
+      teamplay: 3,
+      chaos: 5
+    }
+  },
+  {
+    id: "happywei",
+    name: "happywei",
+    categoryKey: "wildcard",
+    image: "./assets/images/happywei.png",
+    titleCn: "你的结果是 happywei 型选手",
+    descriptionCn: "你不是纯被动的哨位，更像火力更足、反应更快、愿意主动出手的侧翼哨位。残局不如顶级地基型稳，但主动权更强。",
+    keywordsCn: ["主动哨位", "反应快", "侧翼火力"],
+    traits: {
+      aggression: 4,
+      risk: 3,
+      efficiency: 4,
+      stability: 3,
+      teamplay: 3,
+      chaos: 3
+    }
+  }
+];
+
+
+window.VAPITI_SPECIAL_RULES = [
+  {
+    id: "raze-jinggg",
+    when: {
+      favoriteAgent: "Raze"
+    },
+    vectorBoost: {
+      aggression: 2
+    },
+    playerBoost: {
+      jinggg: 4
+    }
+  },
+  {
+    id: "yoru-jawgemo",
+    when: {
+      favoriteAgent: "Yoru"
+    },
+    vectorBoost: {
+      chaos: 2
+    },
+    conditionalPlayerBoost: {
+      player: "jawgemo",
+      dimension: "chaos",
+      min: 4,
+      amount: 5
+    }
+  },
+  {
+    id: "omen-tenz",
+    when: {
+      favoriteAgent: "Omen"
+    },
+    playerBoost: {
+      tenz: 3
+    }
+  }
+];
+
+
+(function () {
+  const DIMENSIONS = ["aggression", "risk", "efficiency", "stability", "teamplay", "chaos"];
+
+  const state = {
+    stage1Index: 0,
+    stage2Index: 0,
+    stage1Totals: createEmptyTotals(),
+    stage2Totals: createEmptyTotals(),
+    playerBonuses: {},
+    categoryKey: null,
+    favoriteAgent: null
+  };
+
+  const stage1Bounds = computeBounds(window.VAPITI_STAGE1_QUESTIONS);
+  const stage2Bounds = Object.keys(window.VAPITI_STAGE2_QUESTIONS).reduce(function (accumulator, key) {
+    accumulator[key] = computeBounds(window.VAPITI_STAGE2_QUESTIONS[key]);
+    return accumulator;
+  }, {});
+
+  const screens = {
+    start: document.getElementById("start-screen"),
+    quiz: document.getElementById("quiz-screen"),
+    result: document.getElementById("result-screen")
+  };
+
+  const startButton = document.getElementById("start-button");
+  const restartButton = document.getElementById("restart-button");
+  const stageLabel = document.getElementById("stage-label");
+  const progressLabel = document.getElementById("progress-label");
+  const progressFill = document.getElementById("progress-fill");
+  const categoryLock = document.getElementById("category-lock");
+  const questionText = document.getElementById("question-text");
+  const optionsContainer = document.getElementById("options-container");
+  const resultPlayer = document.getElementById("result-player");
+  const resultImage = document.getElementById("result-image");
+  const resultTitle = document.getElementById("result-title");
+  const resultCategory = document.getElementById("result-category");
+  const resultDescription = document.getElementById("result-description");
+  const resultKeywords = document.getElementById("result-keywords");
+  const resultHero = resultImage ? resultImage.parentElement : null;
+
+  startButton.addEventListener("click", startQuiz);
+  restartButton.addEventListener("click", resetQuiz);
+
+  function createEmptyTotals() {
+    return DIMENSIONS.reduce(function (accumulator, key) {
+      accumulator[key] = 0;
+      return accumulator;
+    }, {});
+  }
+
+  function resetState() {
+    state.stage1Index = 0;
+    state.stage2Index = 0;
+    state.stage1Totals = createEmptyTotals();
+    state.stage2Totals = createEmptyTotals();
+    state.playerBonuses = {};
+    state.categoryKey = null;
+    state.favoriteAgent = null;
+  }
+
+  function showScreen(target) {
+    Object.values(screens).forEach(function (screen) {
+      screen.classList.remove("active");
+    });
+    target.classList.add("active");
+  }
+
+  function startQuiz() {
+    resetState();
+    showScreen(screens.quiz);
+    renderStage1Question();
+  }
+
+  function resetQuiz() {
+    resetState();
+    showScreen(screens.start);
+  }
+
+  function renderStage1Question() {
+    const question = window.VAPITI_STAGE1_QUESTIONS[state.stage1Index];
+    renderQuestion({
+      stage: "第一阶段",
+      current: state.stage1Index + 1,
+      total: window.VAPITI_STAGE1_QUESTIONS.length,
+      question: question,
+      lockedCategory: null,
+      onSelect: function (option) {
+        applyOption(state.stage1Totals, option);
+
+        if (state.stage1Index < window.VAPITI_STAGE1_QUESTIONS.length - 1) {
+          state.stage1Index += 1;
+          renderStage1Question();
+          return;
+        }
+
+        state.categoryKey = determineCategoryKey();
+        state.stage2Index = 0;
+        renderStage2Question();
+      }
+    });
+  }
+
+  function renderStage2Question() {
+    const questionSet = window.VAPITI_STAGE2_QUESTIONS[state.categoryKey];
+    if (!questionSet || !questionSet.length) {
+      renderResult(calculateFinalMatch());
+      showScreen(screens.result);
+      return;
+    }
+
+    const question = questionSet[state.stage2Index];
+    const category = getCategory(state.categoryKey);
+
+    renderQuestion({
+      stage: "第二阶段",
+      current: state.stage2Index + 1,
+      total: questionSet.length,
+      question: question,
+      lockedCategory: category.name,
+      onSelect: function (option) {
+        applyOption(state.stage2Totals, option);
+
+        if (option.favoriteAgent) {
+          state.favoriteAgent = option.favoriteAgent;
+        }
+
+        if (option.playerBoost) {
+          applyPlayerBoosts(state.playerBonuses, option.playerBoost);
+        }
+
+        if (state.stage2Index < questionSet.length - 1) {
+          state.stage2Index += 1;
+          renderStage2Question();
+          return;
+        }
+
+        renderResult(calculateFinalMatch());
+        showScreen(screens.result);
+      }
+    });
+  }
+
+  function renderQuestion(config) {
+    const progress = (config.current / config.total) * 100;
+    const shuffledOptions = shuffleArray(config.question.options);
+
+    stageLabel.textContent = config.stage;
+    progressLabel.textContent = "第 " + config.current + " / " + config.total + " 题";
+    progressFill.style.width = progress + "%";
+    questionText.textContent = config.question.text;
+    optionsContainer.innerHTML = "";
+
+    if (config.lockedCategory) {
+      categoryLock.textContent = "已锁定定位：" + config.lockedCategory;
+      categoryLock.classList.add("active");
+    } else {
+      categoryLock.textContent = "";
+      categoryLock.classList.remove("active");
+    }
+
+    shuffledOptions.forEach(function (option, index) {
+      const button = document.createElement("button");
+      button.className = "option-button";
+      button.type = "button";
+      button.innerHTML =
+        '<span class="option-tag">选项 ' + String.fromCharCode(65 + index) + "</span>" +
+        '<span class="option-copy">' + option.text + "</span>";
+      button.addEventListener("click", function () {
+        config.onSelect(option);
+      });
+      optionsContainer.appendChild(button);
+    });
+  }
+
+  function applyOption(targetTotals, option) {
+    Object.keys(option.score).forEach(function (key) {
+      targetTotals[key] += option.score[key];
+    });
+  }
+
+  function applyPlayerBoosts(targetBonuses, boosts) {
+    Object.keys(boosts).forEach(function (playerId) {
+      targetBonuses[playerId] = (targetBonuses[playerId] || 0) + boosts[playerId];
+    });
+  }
+
+  function computeBounds(questionSet) {
+    return DIMENSIONS.reduce(function (accumulator, dimension) {
+      accumulator[dimension] = questionSet.reduce(function (memo, question) {
+        const values = question.options.map(function (option) {
+          return option.score[dimension] || 0;
+        });
+        memo.min += Math.min.apply(null, values);
+        memo.max += Math.max.apply(null, values);
+        return memo;
+      }, { min: 0, max: 0 });
+      return accumulator;
+    }, {});
+  }
+
+  function normalizeVector(totals, bounds) {
+    return DIMENSIONS.reduce(function (accumulator, key) {
+      const min = bounds[key].min;
+      const max = bounds[key].max;
+      const ratio = max === min ? 0.5 : (totals[key] - min) / (max - min);
+      accumulator[key] = clamp(roundToTenth(1 + ratio * 4), 1, 5);
+      return accumulator;
+    }, {});
+  }
+
+  function determineCategoryKey() {
+    const normalized = normalizeVector(state.stage1Totals, stage1Bounds);
+    const ranked = window.VAPITI_ARCHETYPES.map(function (category) {
+      return {
+        key: category.key,
+        distance: getDistance(normalized, category.traits)
+      };
+    }).sort(function (a, b) {
+      return a.distance - b.distance;
+    });
+
+    return ranked[0].key;
+  }
+
+  function calculateFinalMatch() {
+    const category = getCategory(state.categoryKey);
+    const categoryPlayers = window.VAPITI_PLAYERS.filter(function (player) {
+      return player.categoryKey === state.categoryKey;
+    });
+
+    const combinedTotals = DIMENSIONS.reduce(function (accumulator, key) {
+      accumulator[key] = state.stage1Totals[key] + state.stage2Totals[key];
+      return accumulator;
+    }, {});
+
+    const combinedBounds = DIMENSIONS.reduce(function (accumulator, key) {
+      accumulator[key] = {
+        min: stage1Bounds[key].min + stage2Bounds[state.categoryKey][key].min,
+        max: stage1Bounds[key].max + stage2Bounds[state.categoryKey][key].max
+      };
+      return accumulator;
+    }, {});
+
+    const finalVector = normalizeVector(combinedTotals, combinedBounds);
+    const finalBonuses = Object.assign({}, state.playerBonuses);
+
+    applySpecialRules(finalVector, finalBonuses, {
+      favoriteAgent: state.favoriteAgent
+    });
+
+    const rankedPlayers = categoryPlayers.map(function (player) {
+      const distance = getDistance(finalVector, player.traits);
+      const bonus = finalBonuses[player.id] || 0;
+      return {
+        player: player,
+        score: 30 - distance + bonus
+      };
+    }).sort(function (a, b) {
+      return b.score - a.score;
+    });
+
+    if (!rankedPlayers.length) {
+      return {
+        category: category,
+        player: {
+          name: "暂无匹配",
+          image: "./assets/images/zmjjkk.png",
+          titleCn: "结果生成失败",
+          descriptionCn: "当前分类下没有可用的选手模板。",
+          keywordsCn: ["缺失", "占位", "回退"]
+        }
+      };
+    }
+
+    return {
+      category: category,
+      player: rankedPlayers[0].player
+    };
+  }
+
+  function applySpecialRules(vector, playerBonuses, context) {
+    window.VAPITI_SPECIAL_RULES.forEach(function (rule) {
+      if (context.favoriteAgent !== rule.when.favoriteAgent) {
+        return;
+      }
+
+      if (rule.vectorBoost) {
+        Object.keys(rule.vectorBoost).forEach(function (key) {
+          vector[key] = clamp(vector[key] + rule.vectorBoost[key], 1, 5);
+        });
+      }
+
+      if (rule.playerBoost) {
+        applyPlayerBoosts(playerBonuses, rule.playerBoost);
+      }
+
+      if (rule.conditionalPlayerBoost) {
+        const conditional = rule.conditionalPlayerBoost;
+        if (vector[conditional.dimension] >= conditional.min) {
+          playerBonuses[conditional.player] = (playerBonuses[conditional.player] || 0) + conditional.amount;
+        }
+      }
+    });
+  }
+
+  function getDistance(source, target) {
+    return DIMENSIONS.reduce(function (total, key) {
+      return total + Math.abs(source[key] - target[key]);
+    }, 0);
+  }
+
+  function getCategory(key) {
+    return window.VAPITI_ARCHETYPES.find(function (category) {
+      return category.key === key;
+    }) || {
+      key: key,
+      name: "未知分类"
+    };
+  }
+
+  function renderResult(result) {
+    resultPlayer.textContent = result.player.name;
+    if (resultImage) {
+      resultImage.onerror = function () {
+        resultImage.onerror = null;
+        resultImage.removeAttribute("src");
+        resultImage.alt = result.player.name || "";
+
+        if (resultHero) {
+          resultHero.style.display = "none";
+        }
+      };
+
+      if (resultHero) {
+        resultHero.style.display = "";
+      }
+
+      resultImage.src = result.player.image || "";
+      resultImage.alt = result.player.name;
+    }
+    resultTitle.textContent = result.player.titleCn || (result.player.name + " 型选手");
+    resultCategory.textContent = result.category.name;
+    resultDescription.textContent = result.player.descriptionCn || "";
+    resultKeywords.innerHTML = "";
+
+    (result.player.keywordsCn || []).forEach(function (keyword) {
+      const pill = document.createElement("span");
+      pill.className = "keyword-pill";
+      pill.textContent = keyword;
+      resultKeywords.appendChild(pill);
+    });
+  }
+
+  function roundToTenth(value) {
+    return Math.round(value * 10) / 10;
+  }
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function shuffleArray(list) {
+    const result = list.slice();
+
+    for (let index = result.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      const temp = result[index];
+      result[index] = result[swapIndex];
+      result[swapIndex] = temp;
+    }
+
+    return result;
+  }
+})();
+
+  </script>
 </body>
 </html>
